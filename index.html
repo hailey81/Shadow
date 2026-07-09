@@ -1,1 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SHADOW — Software Engineer · Full-Stack Developer · AI</title>
+<meta name="description" content="Premium portfolio of SHADOW — Software Engineer, Full-Stack Developer & AI enthusiast from Ethiopia. Building fast, secure, beautiful digital products." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          bg:         '#0a0f1a',
+          surface:    '#0f1626',
+          border:     '#1e2a44',
+          muted:      '#8a97b3',
+          fg:         '#e8eef9',
+          primary:    '#3ef2b5', // mint
+          accent:     '#22d3ee', // cyan
+          secondary:  '#ff7a59', // coral
+        },
+        animation: {
+          glow:  'glow 6s ease-in-out infinite',
+          float: 'float 6s ease-in-out infinite',
+          ping:  'ping 2s cubic-bezier(0,0,0.2,1) infinite',
+        },
+        keyframes: {
+          glow:  { '0%,100%': { transform: 'translate(0,0) scale(1)', opacity: .6 }, '50%': { transform: 'translate(20px,-20px) scale(1.1)', opacity: .9 } },
+          float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0a0f1a; color: #e8eef9; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+  .text-gradient {
+    background: linear-gradient(135deg, #3ef2b5 0%, #22d3ee 50%, #ff7a59 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .glass {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .glass-strong {
+    background: rgba(15,22,38,0.75);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  }
+  .glow-primary { box-shadow: 0 0 60px -10px rgba(62,242,181,.35); }
+  .btn-primary {
+    background: linear-gradient(135deg, #3ef2b5, #22d3ee);
+    color: #06110d; font-weight: 600;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px -10px rgba(62,242,181,.6); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .skill-bar-fill { width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .reveal.is-visible .skill-bar-fill { width: var(--lvl); }
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0a0f1a; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#3ef2b5,#22d3ee); border-radius: 8px; }
+</style>
+</head>
+<body class="min-h-screen">
 
+<!-- Ambient blobs -->
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-primary/20 animate-glow"></div>
+  <div class="absolute top-1/3 -right-40 h-[500px] w-[500px] rounded-full bg-accent/20 animate-glow" style="animation-delay:1.5s"></div>
+  <div class="absolute bottom-0 left-1/3 h-[400px] w-[400px] rounded-full bg-secondary/15 animate-glow" style="animation-delay:3s"></div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-50 glass-strong">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+    <a href="#top" class="font-display text-2xl font-bold tracking-[0.3em] text-gradient">SHADOW</a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#about"      class="text-sm text-muted hover:text-primary">About</a>
+      <a href="#services"   class="text-sm text-muted hover:text-primary">Services</a>
+      <a href="#skills"     class="text-sm text-muted hover:text-primary">Skills</a>
+      <a href="#projects"   class="text-sm text-muted hover:text-primary">Projects</a>
+      <a href="#experience" class="text-sm text-muted hover:text-primary">Experience</a>
+      <a href="#contact"    class="text-sm text-muted hover:text-primary">Contact</a>
+      <a href="#contact"    class="btn-primary rounded-full px-5 py-2 text-sm">Hire Me</a>
+    </nav>
+    <button id="menuBtn" aria-label="Toggle menu" class="md:hidden grid h-10 w-10 place-items-center rounded-full glass">
+      <i data-lucide="menu" id="menuIcon"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 glass-strong">
+    <nav class="flex flex-col p-6">
+      <a href="#about"      class="mobile-link border-b border-white/5 py-3 text-sm text-muted hover:text-primary">About</a>
+      <a href="#services"   class="mobile-link border-b border-white/5 py-3 text-sm text-muted hover:text-primary">Services</a>
+      <a href="#skills"     class="mobile-link border-b border-white/5 py-3 text-sm text-muted hover:text-primary">Skills</a>
+      <a href="#projects"   class="mobile-link border-b border-white/5 py-3 text-sm text-muted hover:text-primary">Projects</a>
+      <a href="#experience" class="mobile-link border-b border-white/5 py-3 text-sm text-muted hover:text-primary">Experience</a>
+      <a href="#contact"    class="mobile-link border-b border-white/5 py-3 text-sm text-muted hover:text-primary">Contact</a>
+      <a href="#contact"    class="mobile-link btn-primary mt-4 rounded-full py-3 text-center text-sm">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="top" class="relative overflow-hidden px-6 pb-24 pt-20 lg:px-10 lg:pt-32">
+  <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-xs font-medium text-primary">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
+        </span>
+        Available for new projects
+      </div>
+      <h1 class="mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl xl:text-8xl">
+        Hello, I'm <span class="text-gradient">SHADOW</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-muted sm:text-xl">
+        Software Engineer · Full-Stack Developer · AI Enthusiast from Ethiopia.
+        I build <span class="text-primary">fast</span>, <span class="text-accent">secure</span>, and
+        <span class="text-secondary">beautiful</span> digital products.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#contact"  class="btn-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5">Start a Project <i data-lucide="arrow-up-right" class="w-[18px] h-[18px]"></i></a>
+        <a href="#projects" class="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium hover:border-primary/50">View My Work</a>
+      </div>
+    </div>
+    <div class="reveal relative mx-auto aspect-square w-full max-w-md">
+      <div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary via-accent to-secondary opacity-30 blur-3xl animate-glow"></div>
+      <div class="relative h-full w-full">
+        <div class="absolute inset-8 rounded-[2.5rem] glass-strong glow-primary animate-float overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10"></div>
+          <div class="relative flex h-full flex-col justify-between p-8">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1.5">
+                <span class="h-3 w-3 rounded-full bg-secondary"></span>
+                <span class="h-3 w-3 rounded-full bg-primary/70"></span>
+                <span class="h-3 w-3 rounded-full bg-accent"></span>
+              </div>
+              <span class="text-xs text-muted">shadow.dev</span>
+            </div>
+            <div class="space-y-2 font-mono text-xs">
+              <p class="text-primary">$ whoami</p>
+              <p>→ software_engineer</p>
+              <p class="text-accent">$ skills --list</p>
+              <p class="text-muted">→ react, ai, design</p>
+              <p class="text-secondary">$ status</p>
+              <p>→ building_the_future ✦</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-muted">
+              <i data-lucide="sparkles" class="w-[14px] h-[14px] text-primary"></i>
+              Crafted in Ethiopia
+            </div>
+          </div>
+        </div>
+        <div class="absolute -bottom-4 -left-4 rounded-2xl glass-strong p-4 animate-float" style="animation-delay:1s"><i data-lucide="cpu" class="text-primary"></i></div>
+        <div class="absolute -top-4 -right-4 rounded-2xl glass-strong p-4 animate-float" style="animation-delay:2s"><i data-lucide="code-2" class="text-accent"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About + Stats -->
+<section id="about" class="px-6 py-24 lg:px-10">
+  <div class="mx-auto max-w-7xl grid gap-12 lg:grid-cols-2 lg:items-center">
+    <div class="reveal">
+      <p class="text-sm font-medium uppercase tracking-widest text-primary">About Me</p>
+      <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">Passionate about crafting <span class="text-gradient">digital experiences</span></h2>
+      <p class="mt-6 text-lg text-muted">I'm a software engineer from Ethiopia with a deep obsession for building products that feel effortless. For over 5 years I've partnered with founders, agencies, and enterprises to ship software people love.</p>
+      <p class="mt-4 text-muted">My work sits at the intersection of engineering, design, and AI — where thoughtful architecture meets pixel-perfect interfaces.</p>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-4" id="stats"></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="px-6 py-24 lg:px-10">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="text-sm font-medium uppercase tracking-widest text-primary">Services</p>
+      <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">What I can build for you</h2>
+    </div>
+    <div id="services-grid" class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="px-6 py-24 lg:px-10">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal text-center">
+      <p class="text-sm font-medium uppercase tracking-widest text-primary">Skills</p>
+      <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">Tools of the trade</h2>
+    </div>
+    <div id="skills-grid" class="mt-16 grid gap-6 sm:grid-cols-2"></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="px-6 py-24 lg:px-10">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-sm font-medium uppercase tracking-widest text-primary">Portfolio</p>
+        <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">Selected work</h2>
+      </div>
+      <div id="filters" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div id="projects-grid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="px-6 py-24 lg:px-10">
+  <div class="mx-auto max-w-4xl">
+    <div class="reveal text-center">
+      <p class="text-sm font-medium uppercase tracking-widest text-primary">Experience</p>
+      <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">The journey so far</h2>
+    </div>
+    <div class="relative mt-16" id="timeline">
+      <div class="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-primary via-accent to-secondary sm:left-1/2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="px-6 py-24 lg:px-10">
+  <div class="mx-auto max-w-6xl grid gap-10 lg:grid-cols-2">
+    <div class="reveal">
+      <p class="text-sm font-medium uppercase tracking-widest text-primary">Contact</p>
+      <h2 class="mt-3 font-display text-4xl font-bold sm:text-5xl">Let's build something <span class="text-gradient">extraordinary</span></h2>
+      <p class="mt-6 text-muted">Have a project in mind? I'd love to hear about it. Reach out through any channel — I typically respond within a few hours.</p>
+      <ul class="mt-8 space-y-4">
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-xl glass text-primary"><i data-lucide="mail"></i></span><a class="hover:text-primary" href="mailto:hailemariamsema81@gmail.com">hailemariamsema81@gmail.com</a></li>
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-xl glass text-primary"><i data-lucide="phone"></i></span><a class="hover:text-primary" href="tel:+251722807800">+251 722 807 800</a></li>
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-xl glass text-primary"><i data-lucide="send"></i></span><a class="hover:text-primary" href="https://t.me/Noah_999_999_999" target="_blank" rel="noopener">@Noah_999_999_999</a></li>
+        <li class="flex items-center gap-4"><span class="grid h-11 w-11 place-items-center rounded-xl glass text-primary"><i data-lucide="map-pin"></i></span><span>Addis Ababa, Ethiopia</span></li>
+      </ul>
+    </div>
+    <form id="contactForm" class="reveal glass rounded-3xl p-6 sm:p-8 space-y-4">
+      <div><label class="text-xs text-muted">Name</label><input required name="name" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-primary/60" placeholder="Your name" /></div>
+      <div><label class="text-xs text-muted">Email</label><input required type="email" name="email" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-primary/60" placeholder="you@example.com" /></div>
+      <div><label class="text-xs text-muted">Message</label><textarea required name="message" rows="5" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:border-primary/60" placeholder="Tell me about your project..."></textarea></div>
+      <button type="submit" class="btn-primary w-full rounded-full py-3 font-medium">Send Message</button>
+      <p id="sentMsg" class="hidden text-center text-sm text-primary">✓ Message sent! I'll get back to you soon.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 px-6 py-10 lg:px-10">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
+    <p class="font-display text-lg font-bold tracking-[0.3em] text-gradient">SHADOW</p>
+    <p class="text-xs text-muted">© <span id="year"></span> SHADOW. Crafted with passion in Ethiopia.</p>
+    <div class="flex gap-3">
+      <a href="https://t.me/Noah_999_999_999" target="_blank" rel="noopener" class="grid h-10 w-10 place-items-center rounded-full glass hover:text-primary"><i data-lucide="send"></i></a>
+      <a href="mailto:hailemariamsema81@gmail.com" class="grid h-10 w-10 place-items-center rounded-full glass hover:text-primary"><i data-lucide="mail"></i></a>
+      <a href="#" class="grid h-10 w-10 place-items-center rounded-full glass hover:text-primary"><i data-lucide="github"></i></a>
+      <a href="#" class="grid h-10 w-10 place-items-center rounded-full glass hover:text-primary"><i data-lucide="linkedin"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ----- Data -----
+  const STATS = [
+    { icon: 'briefcase', value: '50+',  label: 'Projects Shipped' },
+    { icon: 'users',     value: '30+',  label: 'Happy Clients' },
+    { icon: 'award',     value: '5+',   label: 'Years Experience' },
+    { icon: 'star',      value: '100%', label: 'Dedication' },
+  ];
+  const SERVICES = [
+    { icon: 'code-2',  title: 'Web Development',     desc: 'Modern, blazing-fast web apps with React, Next.js, and TypeScript.' },
+    { icon: 'cpu',     title: 'AI Solutions',        desc: 'Intelligent assistants, automations, and LLM-powered workflows.' },
+    { icon: 'palette', title: 'UI/UX Design',        desc: 'Premium interfaces with attention to motion, detail, and craft.' },
+    { icon: 'rocket',  title: 'Software Engineering',desc: 'Scalable, secure systems built to last with clean architecture.' },
+  ];
+  const SKILLS = [
+    { name: 'React / Next.js',      level: 95 },
+    { name: 'TypeScript',           level: 92 },
+    { name: 'Node.js / APIs',       level: 90 },
+    { name: 'AI / LLM Integration', level: 88 },
+    { name: 'UI / UX Design',       level: 85 },
+    { name: 'DevOps / Cloud',       level: 80 },
+  ];
+  const PROJECTS = [
+    { title: 'NovaAI Assistant',   tag: 'AI',     desc: 'Multi-agent AI assistant with tool-use and memory.',        color: 'from-emerald-400 to-cyan-400' },
+    { title: 'PulseCommerce',      tag: 'Web',    desc: 'Headless e-commerce with sub-second checkout.',             color: 'from-cyan-400 to-blue-500' },
+    { title: 'Habitica Redesign',  tag: 'Design', desc: 'Complete UI overhaul focused on motion and delight.',       color: 'from-orange-400 to-pink-500' },
+    { title: 'EduBot Ethiopia',    tag: 'AI',     desc: 'Amharic-first learning bot serving 12k+ students.',         color: 'from-emerald-400 to-teal-500' },
+    { title: 'FinTrack SaaS',      tag: 'Web',    desc: 'Personal finance SaaS with real-time bank sync.',           color: 'from-blue-500 to-indigo-500' },
+    { title: 'Aurora Brand System',tag: 'Design', desc: 'Design system + component library for a fintech startup.',  color: 'from-pink-500 to-orange-400' },
+  ];
+  const FILTERS = ['All','Web','AI','Design'];
+  const EXPERIENCE = [
+    { year: '2024 — Now',  role: 'Senior Full-Stack Engineer', org: 'Freelance / Remote', desc: 'Building AI-powered SaaS products and consulting for startups worldwide.' },
+    { year: '2022 — 2024', role: 'Full-Stack Developer',       org: 'Tech Studio',        desc: 'Led development of 12+ production apps serving 100k+ users.' },
+    { year: '2020 — 2022', role: 'Frontend Engineer',          org: 'Startup Collective', desc: 'Shipped design-forward interfaces and pioneered internal component libraries.' },
+    { year: '2019 — 2020', role: 'Junior Developer',           org: 'Local Agency',       desc: 'Started the journey building websites and learning the craft end-to-end.' },
+  ];
+
+  // ----- Render -----
+  const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+
+  const statsEl = document.getElementById('stats');
+  STATS.forEach(s => statsEl.appendChild(el(`
+    <div class="glass rounded-2xl p-6 transition-all hover:border-primary/40 hover:-translate-y-1">
+      <i data-lucide="${s.icon}" class="text-primary"></i>
+      <p class="mt-4 text-4xl font-bold text-gradient">${s.value}</p>
+      <p class="mt-1 text-sm text-muted">${s.label}</p>
+    </div>`)));
+
+  const servicesEl = document.getElementById('services-grid');
+  SERVICES.forEach((s, i) => servicesEl.appendChild(el(`
+    <div class="reveal group relative overflow-hidden rounded-3xl glass p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/40" style="transition-delay:${i*80}ms">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/0 to-accent/0 transition-all duration-500 group-hover:from-primary/10 group-hover:to-accent/10"></div>
+      <div class="relative">
+        <div class="inline-flex rounded-2xl glass p-3 text-primary transition-transform group-hover:scale-110"><i data-lucide="${s.icon}"></i></div>
+        <h3 class="mt-6 text-xl font-semibold">${s.title}</h3>
+        <p class="mt-2 text-sm text-muted">${s.desc}</p>
+      </div>
+    </div>`)));
+
+  const skillsEl = document.getElementById('skills-grid');
+  SKILLS.forEach((s, i) => skillsEl.appendChild(el(`
+    <div class="reveal glass rounded-2xl p-6" style="transition-delay:${i*80}ms; --lvl:${s.level}%">
+      <div class="flex items-center justify-between"><span class="font-medium">${s.name}</span><span class="text-sm text-primary">${s.level}%</span></div>
+      <div class="mt-3 h-2 rounded-full bg-white/5 overflow-hidden">
+        <div class="skill-bar-fill h-full rounded-full" style="background:linear-gradient(90deg,#3ef2b5,#22d3ee,#ff7a59)"></div>
+      </div>
+    </div>`)));
+
+  const filtersEl = document.getElementById('filters');
+  const projectsEl = document.getElementById('projects-grid');
+  let currentFilter = 'All';
+  function renderFilters() {
+    filtersEl.innerHTML = '';
+    FILTERS.forEach(f => {
+      const b = el(`<button class="rounded-full px-5 py-2 text-sm font-medium transition-all ${f===currentFilter?'btn-primary':'glass hover:border-primary/40'}">${f}</button>`);
+      b.onclick = () => { currentFilter = f; renderFilters(); renderProjects(); };
+      filtersEl.appendChild(b);
+    });
+  }
+  function renderProjects() {
+    projectsEl.innerHTML = '';
+    PROJECTS.filter(p => currentFilter==='All' || p.tag===currentFilter).forEach((p, i) => {
+      const initials = p.title.split(' ').map(w => w[0]).join('').slice(0,2);
+      const card = el(`
+        <article class="reveal is-visible group relative overflow-hidden rounded-3xl glass transition-all duration-500 hover:-translate-y-2 hover:border-primary/40" style="transition-delay:${i*60}ms">
+          <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br ${p.color}">
+            <div class="absolute inset-0 bg-black/30"></div>
+            <div class="absolute inset-0 flex items-center justify-center font-display text-5xl font-bold text-white/90">${initials}</div>
+            <span class="absolute left-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-white backdrop-blur">${p.tag}</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-lg font-semibold">${p.title}</h3>
+              <i data-lucide="arrow-up-right" class="text-muted group-hover:text-primary"></i>
+            </div>
+            <p class="mt-2 text-sm text-muted">${p.desc}</p>
+          </div>
+        </article>`);
+      projectsEl.appendChild(card);
+    });
+    lucide.createIcons();
+  }
+  renderFilters(); renderProjects();
+
+  const timelineEl = document.getElementById('timeline');
+  EXPERIENCE.forEach((e, i) => {
+    const reverse = i % 2 === 0;
+    timelineEl.appendChild(el(`
+      <div class="reveal relative mb-10 flex flex-col gap-4 sm:flex-row ${reverse?'sm:flex-row-reverse':''}">
+        <div class="hidden flex-1 sm:block"></div>
+        <div class="absolute left-4 top-2 h-3 w-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-primary/20 sm:left-1/2"></div>
+        <div class="ml-12 flex-1 sm:ml-0 ${reverse?'sm:pr-12':'sm:pl-12'}">
+          <div class="glass rounded-2xl p-6 hover:border-primary/40 transition-all">
+            <p class="text-xs font-medium uppercase tracking-widest text-primary">${e.year}</p>
+            <h3 class="mt-2 text-xl font-semibold">${e.role}</h3>
+            <p class="text-sm text-accent">${e.org}</p>
+            <p class="mt-2 text-sm text-muted">${e.desc}</p>
+          </div>
+        </div>
+      </div>`));
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ----- Mobile menu -----
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuIcon = document.getElementById('menuIcon');
+  let open = false;
+  menuBtn.addEventListener('click', () => {
+    open = !open;
+    mobileMenu.classList.toggle('hidden', !open);
+    menuIcon.setAttribute('data-lucide', open ? 'x' : 'menu');
+    lucide.createIcons();
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+    open = false; mobileMenu.classList.add('hidden');
+    menuIcon.setAttribute('data-lucide','menu'); lucide.createIcons();
+  }));
+
+  // ----- Contact form -----
+  const form = document.getElementById('contactForm');
+  const sentMsg = document.getElementById('sentMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sentMsg.classList.remove('hidden');
+    form.reset();
+    setTimeout(() => sentMsg.classList.add('hidden'), 4000);
+  });
+
+  // ----- Scroll reveal -----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ----- Icons -----
+  lucide.createIcons();
+</script>
+</body>
+</html>
